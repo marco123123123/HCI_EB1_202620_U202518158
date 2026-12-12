@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETROPERÚ Conecta · Inicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <a href="./index.html" class="brand" aria-label="PETROPERÚ Conecta Inicio">
+          <span class="brand-main">PETROPERÚ</span>
+          <span class="brand-accent">Conecta</span>
+        </a>
+        <div class="a11y-controls">
+          <button
+            type="button"
+            id="btn-contrast"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Activar o desactivar alto contraste"
+            title="Alto contraste"
+          >
+            ◐
+          </button>
+          <button
+            type="button"
+            id="btn-font"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Activar o desactivar texto grande"
+            title="Texto grande"
+          >
+            A+
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="./transportista.html" class="nav-pill">TRANSPORTISTAS</a>
+        <a href="./empresa.html" class="nav-pill">EMPRESAS</a>
+        <a href="./conductor.html" class="nav-pill">CONDUCTORES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <span>Inicio</span>
+    </nav>
+
+    <section class="hero-banner" aria-labelledby="banner-title">
+      <h1 id="banner-title">¿Qué necesitas hoy?</h1>
+      <p>Elige tu perfil para acceder a herramientas de abastecimiento, pedidos y combustible.</p>
+    </section>
+
+    <div class="profile-grid">
+      <article class="card profile-card">
+        <div class="profile-card-top">
+          <h2>🚚 Soy transportista</h2>
+          <span class="badge-ia">IA · Simulación</span>
+        </div>
+        <p>Consulta por voz estaciones en tu ruta, precios por galón, stock y alertas de combustible.</p>
+        <a href="./transportista.html" class="btn btn-accent btn-block">Ir a Transportistas</a>
+      </article>
+
+      <article class="card profile-card">
+        <div class="profile-card-top">
+          <h2>🏭 Soy empresa</h2>
+          <span class="badge-ia">IA · Simulación</span>
+        </div>
+        <p>Revisa tu previsión de stock, calcula cotizaciones en vivo y gestiona tus pedidos.</p>
+        <a href="./empresa.html" class="btn btn-secondary btn-block">Ir a Empresas</a>
+      </article>
+
+      <article class="card profile-card">
+        <div class="profile-card-top">
+          <h2>🚗 Soy conductor</h2>
+          <span class="badge-ia">IA · Simulación</span>
+        </div>
+        <p>Descubre el combustible recomendado para tu vehículo y aprende sobre octanaje y seguridad.</p>
+        <a href="./conductor.html" class="btn btn-secondary btn-block">Ir a Conductores</a>
+      </article>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

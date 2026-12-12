@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETROPERÚ Conecta · Empresas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <a href="./index.html" class="brand" aria-label="PETROPERÚ Conecta Inicio">
+          <span class="brand-main">PETROPERÚ</span>
+          <span class="brand-accent">Conecta</span>
+        </a>
+        <div class="a11y-controls">
+          <button
+            type="button"
+            id="btn-contrast"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Activar o desactivar alto contraste"
+            title="Alto contraste"
+          >
+            ◐
+          </button>
+          <button
+            type="button"
+            id="btn-font"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Activar o desactivar texto grande"
+            title="Texto grande"
+          >
+            A+
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="./transportista.html" class="nav-pill">TRANSPORTISTAS</a>
+        <a href="./empresa.html" class="nav-pill active" aria-current="page">EMPRESAS</a>
+        <a href="./conductor.html" class="nav-pill">CONDUCTORES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <a href="./empresa.html">Empresas</a>
+      <span aria-hidden="true">›</span>
+      <span>Pedidos</span>
+    </nav>
+
+    <section class="page-head">
+      <h1>Transportes Andinos S.A.C.</h1>
+    </section>
+
+    <!-- 1. Tres tarjetas de estado y Previsión IA -->
+    <div class="kpi-stack">
+      <article class="card kpi-card">
+        <p class="kpi-title">Pendientes: 2 (1 requiere atención)</p>
+      </article>
+
+      <article class="card kpi-card">
+        <p class="kpi-title">En camino: 1 (llega mañana 10:00)</p>
+      </article>
+
+      <article class="card ia-dashed-card" aria-labelledby="forecast-heading">
+        <div class="card-top-row">
+          <h2 id="forecast-heading" class="card-title">Previsión IA</h2>
+          <span class="badge-ia">IA · Simulación</span>
+        </div>
+        <p class="forecast-copy">Tu stock de Diésel B5 se agotaría en ~6 días</p>
+        <div class="inline-actions">
+          <button type="button" id="btn-prepare-order" class="btn btn-accent">Preparar pedido</button>
+          <button type="button" id="btn-ignore-forecast" class="btn btn-ghost">Ignorar</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- 2, 3, 4. Formulario Nueva solicitud -->
+    <section class="card" id="new-order-section" aria-labelledby="new-order-heading">
+      <h2 id="new-order-heading" class="card-title">Nueva solicitud</h2>
+
+      <ol class="stepper" aria-label="Pasos de solicitud">
+        <li class="step active">1 Producto</li>
+        <li class="step">2 Documentos</li>
+        <li class="step">3 Confirmar</li>
+      </ol>
+
+      <div class="info-callout">
+        📋 Necesitarás: RUC, licencia DGH, dirección de entrega, orden de compra
+      </div>
+
+      <form id="order-form" class="form-stack" novalidate>
+        <div class="form-field">
+          <label for="order-product">Producto</label>
+          <select id="order-product" name="product">
+            <option value="Diésel" selected>Diésel B5</option>
+            <option value="Gasohol">Gasohol 90</option>
+            <option value="Gasohol Premium">Gasohol 95</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="order-volume">Volumen en galones</label>
+          <input
+            type="number"
+            id="order-volume"
+            name="volume"
+            min="1000"
+            step="100"
+            placeholder="Mínimo 1000 galones"
+          />
+          <span id="volume-error" class="error-msg hidden" role="alert">
+            El volumen mínimo es de 1000 galones.
+          </span>
+        </div>
+
+        <div class="form-field">
+          <label for="order-date">Fecha de entrega</label>
+          <input type="date" id="order-date" name="date" />
+        </div>
+
+        <!-- Cotización en vivo -->
+        <div class="quote-box" id="quote-box" aria-live="polite">
+          <div class="quote-line">
+            <span>Subtotal combustible (× S/ 14.20)</span>
+            <strong id="quote-subtotal">S/ 0.00</strong>
+          </div>
+          <div class="quote-line">
+            <span>Flete (&lt; 3000 gal: S/ 350.00)</span>
+            <strong id="quote-freight">S/ 0.00</strong>
+          </div>
+          <div class="quote-line quote-total">
+            <span>Total estimado</span>
+            <strong id="quote-total">S/ 0.00</strong>
+          </div>
+          <p class="quote-meta">Plazo estimado 48 h · Pago a 30 días</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-save-draft" class="btn btn-outline btn-block">
+            💾 Guardar borrador
+          </button>
+          <button type="submit" id="btn-submit-order" class="btn btn-accent btn-block">
+            Enviar solicitud
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 5. Tabla Mis pedidos -->
+    <section class="card" aria-labelledby="orders-heading">
+      <h2 id="orders-heading" class="card-title">Mis pedidos</h2>
+      <div class="table-wrap">
+        <table class="data-table" id="orders-table">
+          <thead>
+            <tr>
+              <th scope="col">Pedido</th>
+              <th scope="col">Producto</th>
+              <th scope="col">Volumen</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <tr>
+              <td>P-1042</td>
+              <td>Diésel</td>
+              <td>8000 gal</td>
+              <td><span class="status-text status-transit">En camino</span></td>
+            </tr>
+            <tr>
+              <td>P-1039</td>
+              <td>Gasohol</td>
+              <td>3000 gal</td>
+              <td>
+                <span class="status-text status-alert">Falta documento</span>
+                <a href="#new-order-section" class="inline-link upload-doc-link">Subir ahora</a>
+              </td>
+            </tr>
+            <tr>
+              <td>P-1031</td>
+              <td>Diésel</td>
+              <td>6000 gal</td>
+              <td><span class="status-text status-delivered">Entregado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Aviso de privacidad azul claro -->
+    <aside class="privacy-note" aria-label="Privacidad de datos">
+      🔒 Tus datos se cifran y solo se usan para gestionar tu pedido
+    </aside>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

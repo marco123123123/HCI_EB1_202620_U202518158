@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETROPERÚ Conecta · Conductores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <a href="./index.html" class="brand" aria-label="PETROPERÚ Conecta Inicio">
+          <span class="brand-main">PETROPERÚ</span>
+          <span class="brand-accent">Conecta</span>
+        </a>
+        <div class="a11y-controls">
+          <button
+            type="button"
+            id="btn-contrast"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Activar o desactivar alto contraste"
+            title="Alto contraste"
+          >
+            ◐
+          </button>
+          <button
+            type="button"
+            id="btn-font"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Activar o desactivar texto grande"
+            title="Texto grande"
+          >
+            A+
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="./transportista.html" class="nav-pill">TRANSPORTISTAS</a>
+        <a href="./empresa.html" class="nav-pill">EMPRESAS</a>
+        <a href="./conductor.html" class="nav-pill active" aria-current="page">CONDUCTORES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <a href="./conductor.html">Conductores</a>
+      <span aria-hidden="true">›</span>
+      <span>Qué combustible usar</span>
+    </nav>
+
+    <!-- 1. Título y subtítulo -->
+    <section class="page-head">
+      <h1>¿Qué combustible necesita tu vehículo?</h1>
+      <p class="subtitle">Responde 3 preguntas</p>
+    </section>
+
+    <!-- 2. Tarjeta IA con borde ámbar discontinuo -->
+    <section class="card ia-dashed-card" aria-labelledby="advisor-heading">
+      <div class="card-top-row">
+        <h2 id="advisor-heading" class="card-title">Asesor de combustible</h2>
+        <span class="badge-ia">IA · Simulación</span>
+      </div>
+
+      <form id="advisor-form" class="form-stack" novalidate>
+        <div class="form-field">
+          <label for="car-brand">Marca</label>
+          <select id="car-brand" name="brand">
+            <option value="">Selecciona una marca</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Kia">Kia</option>
+            <option value="Nissan">Nissan</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="car-model">Modelo</label>
+          <input type="text" id="car-model" name="model" placeholder="Ej.: Yaris" />
+        </div>
+
+        <div class="form-field">
+          <label for="car-year">Año</label>
+          <select id="car-year" name="year">
+            <option value="">Selecciona el año</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+          </select>
+        </div>
+
+        <p id="advisor-error" class="error-msg hidden" role="alert"></p>
+
+        <button type="submit" id="btn-recommend" class="btn btn-accent btn-block">
+          Recomiéndame
+        </button>
+      </form>
+
+      <div id="advisor-analyzing" class="analyzing-status hidden" aria-live="polite">
+        Analizando…
+      </div>
+
+      <div id="advisor-result" class="recommendation-result hidden" aria-live="polite">
+        <p id="advisor-summary" class="recommendation-summary"></p>
+        <div class="suggestion-actions">
+          <button type="button" id="btn-where-refuel" class="btn btn-accent">📍 Dónde cargar</button>
+          <button type="button" id="btn-choose-other" class="btn btn-outline">Elegir otro</button>
+          <button type="button" id="btn-not-matching" class="btn btn-ghost">⚠ No coincide con mi manual</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Entiende los combustibles -->
+    <section class="card" aria-labelledby="fuels-heading">
+      <h2 id="fuels-heading" class="card-title">Entiende los combustibles</h2>
+      <p class="fuel-intro">
+        El
+        <span class="octane-tooltip-wrap">
+          <button
+            type="button"
+            class="octane-term"
+            aria-describedby="octane-tooltip-box"
+          >
+            octanaje
+          </button>
+          <span id="octane-tooltip-box" class="octane-tooltip" role="tooltip">
+            Mide la resistencia del combustible a detonar antes de tiempo dentro del motor.
+          </span>
+        </span>
+        indica qué tan estable es la mezcla aire-combustible bajo compresión.
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Combustible</th>
+              <th scope="col">Para quién</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gasohol 90</td>
+              <td>autos de uso diario</td>
+            </tr>
+            <tr>
+              <td>Gasohol 95/97</td>
+              <td>si el manual lo indica</td>
+            </tr>
+            <tr>
+              <td>Diésel B5</td>
+              <td>vehículos diésel</td>
+            </tr>
+            <tr>
+              <td>GLP</td>
+              <td>vehículos convertidos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Bloque desplegable <details> -->
+    <details class="card details-card">
+      <summary class="details-summary">🌱 Consumo responsable y seguridad</summary>
+      <ul class="tips-list">
+        <li>Mantén la presión correcta de neumáticos para reducir el consumo hasta en un 5 %.</li>
+        <li>Apaga el motor en detenciones prolongadas y evita acelerar bruscamente en frío.</li>
+        <li>Abastécete en grifos autorizados y nunca manipules celulares ni fuentes de ignición cerca del surtidor.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

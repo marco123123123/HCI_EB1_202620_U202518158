@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETROPERÚ Conecta · Transportistas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <a href="./index.html" class="brand" aria-label="PETROPERÚ Conecta Inicio">
+          <span class="brand-main">PETROPERÚ</span>
+          <span class="brand-accent">Conecta</span>
+        </a>
+        <div class="a11y-controls">
+          <button
+            type="button"
+            id="btn-contrast"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Activar o desactivar alto contraste"
+            title="Alto contraste"
+          >
+            ◐
+          </button>
+          <button
+            type="button"
+            id="btn-font"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Activar o desactivar texto grande"
+            title="Texto grande"
+          >
+            A+
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="./transportista.html" class="nav-pill active" aria-current="page">TRANSPORTISTAS</a>
+        <a href="./empresa.html" class="nav-pill">EMPRESAS</a>
+        <a href="./conductor.html" class="nav-pill">CONDUCTORES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <a href="./transportista.html">Transportistas</a>
+      <span aria-hidden="true">›</span>
+      <span>Mi ruta</span>
+    </nav>
+
+    <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
+      Sin conexión: mostrando últimos precios guardados
+    </div>
+
+    <section class="page-head">
+      <h1>Hola, Carlos 👋</h1>
+      <p class="subtitle">Ruta: Lima → Trujillo · Diésel B5</p>
+    </section>
+
+    <!-- 3. Tarjeta IA voz -->
+    <section class="card ia-dashed-card" aria-labelledby="voice-heading">
+      <div class="card-top-row">
+        <h2 id="voice-heading" class="card-title">🎙️ Pregunta con tu voz</h2>
+        <span class="badge-ia">IA · Simulación</span>
+      </div>
+
+      <p class="hint-text">Ejemplo: “¿Dónde está más barato el diésel en 100 km?”</p>
+
+      <button type="button" id="btn-talk" class="btn btn-accent btn-block">
+        🎙️ Mantén para hablar
+      </button>
+
+      <p id="voice-understood" class="understood-text hidden" aria-live="polite"></p>
+
+      <div id="voice-suggestion" class="suggestion-box hidden" aria-live="polite">
+        <p class="suggestion-copy">
+          Sugerencia: Barranca (km 78) · S/ 15.75. Por qué: menor precio con stock
+        </p>
+        <div class="suggestion-actions">
+          <button type="button" id="btn-use-suggestion" class="btn btn-accent">✔ Usar sugerencia</button>
+          <button type="button" id="btn-other-options" class="btn btn-outline">Ver otras opciones</button>
+          <button type="button" id="btn-dismiss-suggestion" class="btn btn-ghost">✖ Descartar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Estaciones en tu ruta -->
+    <section class="card" id="stations-card" aria-labelledby="stations-heading">
+      <div class="card-top-row">
+        <h2 id="stations-heading" class="card-title">⛽ Estaciones en tu ruta</h2>
+        <div class="inline-select-group">
+          <label for="fuel-filter" class="sr-only">Combustible</label>
+          <select id="fuel-filter" class="select-compact">
+            <option value="Diésel B5" selected>Diésel B5</option>
+            <option value="Diésel B5 S-50">Diésel B5 S-50</option>
+            <option value="Gasohol 90">Gasohol 90</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="stations-table">
+          <thead>
+            <tr>
+              <th scope="col">Estación</th>
+              <th scope="col">Km</th>
+              <th scope="col">S/ gal</th>
+              <th scope="col">Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-station="Huacho Norte" tabindex="-1">
+              <td>Huacho Norte</td>
+              <td>32</td>
+              <td data-price-base="15.89">15.89</td>
+              <td><span class="badge-stock badge-ok">Disponible</span></td>
+            </tr>
+            <tr data-station="Barranca" tabindex="-1">
+              <td>Barranca</td>
+              <td>78</td>
+              <td data-price-base="15.75">15.75</td>
+              <td><span class="badge-stock badge-ok">Disponible</span></td>
+            </tr>
+            <tr data-station="Huarmey" tabindex="-1">
+              <td>Huarmey</td>
+              <td>140</td>
+              <td data-price-base="15.99">15.99</td>
+              <td><span class="badge-stock badge-low">Bajo</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-footer">Actualizado hace 12 min · fuente oficial</p>
+    </section>
+
+    <!-- 5. Tres botones anchos -->
+    <div class="action-stack">
+      <button type="button" id="btn-save-route" class="btn btn-secondary btn-block">📍 Guardar ruta</button>
+      <button type="button" id="btn-price-alert" class="btn btn-secondary btn-block">🔔 Alerta de precio</button>
+      <button type="button" id="btn-go-cheapest" class="btn btn-outline btn-block">🧭 Ir a la más barata</button>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
